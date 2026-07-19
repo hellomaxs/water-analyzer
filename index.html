@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Анализатор качества воды — расшифровка показаний тестера</title>
+<meta name="description" content="Введите показания мультипараметрического тестера воды (pH, TDS, EC, ОВП, солёность, H₂, температура) и получите разбор каждого показателя с нормативами и рекомендациями.">
+<meta name="theme-color" content="#0E7C86">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ===== Иконки ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="i-droplet"><path d="M12 2.7l5.7 5.6a8 8 0 1 1-11.4 0z"/></g>
+    <g id="i-grid"><circle cx="7" cy="7" r="1.4"/><circle cx="12" cy="6" r="1.1"/><circle cx="17" cy="8" r="1.4"/><circle cx="6" cy="13" r="1.1"/><circle cx="11.5" cy="12" r="1.5"/><circle cx="17.5" cy="13.5" r="1.2"/><circle cx="8" cy="18" r="1.3"/><circle cx="14" cy="17.5" r="1.1"/></g>
+    <g id="i-zap"><path d="M13 2L4.1 13.4a.6.6 0 0 0 .5 1H11l-1 7.6 8.9-11.4a.6.6 0 0 0-.5-1H12z"/></g>
+    <g id="i-activity"><path d="M22 12h-3.6l-2.7 8.2a.5.5 0 0 1-.95-.02L9.3 3.9a.5.5 0 0 0-.95-.02L5.6 12H2"/></g>
+    <g id="i-crystal"><path d="M12 2.5l6 5.2-2.2 12.3a1 1 0 0 1-1 .8H9.2a1 1 0 0 1-1-.8L6 7.7z"/><path d="M6 7.7h12"/></g>
+    <g id="i-atom"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="10" ry="4.4"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(120 12 12)"/></g>
+    <g id="i-scale"><path d="M12 3v18M7 21h10M12 6l7 2M12 6L5 8"/><path d="M5 8l-3 6a3 3 0 0 0 6 0z"/><path d="M19 8l-3 6a3 3 0 0 0 6 0z"/></g>
+    <g id="i-thermometer"><path d="M14 14.8V4a2 2 0 1 0-4 0v10.8a4.5 4.5 0 1 0 4 0z"/><path d="M12 8v8.5"/></g>
+    <g id="i-omega"><path d="M6 20h3.5v-1.2a7 7 0 1 1 5 0V20H18"/></g>
+    <g id="i-leaf"><path d="M11 20.5A7.5 7.5 0 0 1 9.6 6.2C15.4 5 17 4.4 19 1.8c1 2.1 2 4.4 2 8.4 0 5.7-4.9 10.3-10 10.3z"/><path d="M2 22c0-3.2 2-5.7 5.4-6.7"/></g>
+    <g id="i-cup"><path d="M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7 2.5v2.2M11 2v2.7M15 2.8v1.9"/></g>
+    <g id="i-fish"><path d="M15.5 8.5C13 6.5 8 6 4.5 9.5 2.8 11.2 2.5 12 2.5 12s.3.8 2 2.5C8 18 13 17.5 15.5 15.5c2.4-1.9 4-3.5 6-3.5-2 0-3.6-1.6-6-3.5z"/><circle cx="8" cy="11" r=".9"/><path d="M15.5 8.5L18 5M15.5 15.5L18 19"/></g>
+    <g id="i-waves"><path d="M2 7c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><path d="M2 13c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><path d="M2 19c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/></g>
+    <g id="i-filter"><path d="M3 4h18l-7 8.2V20l-4 2v-9.8z"/></g>
+    <g id="i-check"><path d="M20 6.5L9.5 17.5 4 12"/></g>
+    <g id="i-alert"><path d="M12 3.5L1.8 20.2a.9.9 0 0 0 .8 1.3h18.8a.9.9 0 0 0 .8-1.3z"/><path d="M12 9.5v4.5M12 17.6v.1"/></g>
+    <g id="i-x"><circle cx="12" cy="12" r="9.2"/><path d="M15.2 8.8l-6.4 6.4M8.8 8.8l6.4 6.4"/></g>
+    <g id="i-info"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.5M12 7.6v.1"/></g>
+    <g id="i-chevron"><path d="M6 9.5l6 6 6-6"/></g>
+    <g id="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.8v2.4M12 19.8v2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M1.8 12h2.4M19.8 12h2.4M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></g>
+    <g id="i-moon"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></g>
+    <g id="i-print"><path d="M6.5 9V2.8h11V9"/><path d="M6.5 18H4.6A2.6 2.6 0 0 1 2 15.4v-3.8A2.6 2.6 0 0 1 4.6 9h14.8A2.6 2.6 0 0 1 22 11.6v3.8a2.6 2.6 0 0 1-2.6 2.6h-1.9"/><path d="M6.5 14h11v7.2h-11z"/></g>
+    <g id="i-link"><path d="M10.5 13.5a4.6 4.6 0 0 0 6.9.5l2.8-2.8a4.6 4.6 0 0 0-6.5-6.5l-1.6 1.6"/><path d="M13.5 10.5a4.6 4.6 0 0 0-6.9-.5l-2.8 2.8a4.6 4.6 0 0 0 6.5 6.5l1.6-1.6"/></g>
+    <g id="i-trash"><path d="M3.5 6h17M9 6V4.2A1.2 1.2 0 0 1 10.2 3h3.6A1.2 1.2 0 0 1 15 4.2V6"/><path d="M5.8 6l1 13.2A1.8 1.8 0 0 0 8.6 21h6.8a1.8 1.8 0 0 0 1.8-1.8L18.2 6"/><path d="M10.2 10.5v6M13.8 10.5v6"/></g>
+    <g id="i-plus"><path d="M12 5v14M5 12h14"/></g>
+    <g id="i-flask"><path d="M9.5 3v6.2L4.2 18.4A2 2 0 0 0 5.9 21.5h12.2a2 2 0 0 0 1.7-3.1L14.5 9.2V3"/><path d="M8 3h8"/><path d="M7.2 15h9.6"/></g>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="ic"><use href="#i-droplet"/></svg>
+      </span>
+      <span class="brand__text">
+        <strong>Анализатор воды</strong>
+        <small>расшифровка показаний тестера</small>
+      </span>
+    </div>
+    <div class="topbar__actions">
+      <button type="button" class="btn btn--ghost btn--icon" id="themeToggle" aria-label="Переключить тёмную тему">
+        <svg viewBox="0 0 24 24" class="ic" data-icon-light><use href="#i-moon"/></svg>
+        <svg viewBox="0 0 24 24" class="ic" data-icon-dark><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap layout">
+
+    <!-- ============ ЛЕВАЯ КОЛОНКА ============ -->
+    <div class="col-main">
+
+      <section class="panel panel--profiles" aria-labelledby="h-profile">
+        <div class="panel__head">
+          <h2 id="h-profile" class="panel__title">Что за вода</h2>
+          <p class="panel__sub">Нормы для питьевой воды и для аквариума разные — выберите сценарий, и оценка пересчитается.</p>
+        </div>
+        <div class="profiles" id="profiles" role="radiogroup" aria-labelledby="h-profile"></div>
+        <p class="profile-note" id="profileNote"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="h-values">
+        <div class="panel__head panel__head--row">
+          <div>
+            <h2 id="h-values" class="panel__title">Показания прибора</h2>
+            <p class="panel__sub">Заполните то, что видите на экране. Пустые поля просто не учитываются.</p>
+          </div>
+          <div class="panel__tools">
+            <button type="button" class="btn btn--ghost btn--sm" id="btnDemo">Пример</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btnClear">
+              <svg viewBox="0 0 24 24" class="ic ic--sm"><use href="#i-trash"/></svg>
+              Очистить
+            </button>
+          </div>
+        </div>
+
+        <div class="cards" id="cards"></div>
+      </section>
+
+    </div>
+
+    <!-- ============ ПРАВАЯ КОЛОНКА ============ -->
+    <aside class="col-side" aria-labelledby="h-result">
+      <div class="side-sticky">
+
+        <section class="panel panel--score" id="scorePanel" aria-labelledby="h-result" aria-live="polite">
+          <h2 id="h-result" class="sr-only">Результат оценки</h2>
+          <div id="scoreBody"></div>
+        </section>
+
+        <section class="panel panel--recs" id="recsPanel" hidden aria-labelledby="h-recs">
+          <div class="panel__head">
+            <h2 id="h-recs" class="panel__title">Что делать</h2>
+          </div>
+          <ol class="recs" id="recs"></ol>
+        </section>
+
+        <section class="panel panel--checks" id="checksPanel" hidden aria-labelledby="h-checks">
+          <div class="panel__head">
+            <h2 id="h-checks" class="panel__title">Проверка показаний</h2>
+            <p class="panel__sub">Показатели прибора связаны формулами. Здесь — те, что противоречат друг другу.</p>
+          </div>
+          <ul class="checks" id="checks"></ul>
+        </section>
+
+        <div class="side-actions" id="sideActions" hidden>
+          <button type="button" class="btn btn--soft" id="btnShare">
+            <svg viewBox="0 0 24 24" class="ic ic--sm"><use href="#i-link"/></svg>
+            Ссылка на результат
+          </button>
+          <button type="button" class="btn btn--soft" id="btnPrint">
+            <svg viewBox="0 0 24 24" class="ic ic--sm"><use href="#i-print"/></svg>
+            Печать
+          </button>
+        </div>
+
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- ============ ЧТО ПРИБОР НЕ ПОКАЗЫВАЕТ ============ -->
+  <div class="wrap">
+    <section class="panel panel--limits">
+      <div class="limits">
+        <div class="limits__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="ic"><use href="#i-flask"/></svg>
+        </div>
+        <div class="limits__body">
+          <h2 class="panel__title">Что нужно знать про сам прибор</h2>
+
+          <h3 class="limits__sub">Десять показателей — это четыре датчика</h3>
+          <p>Физически прибор измеряет только четыре величины: <strong>pH</strong>, <strong>электропроводность</strong>, <strong>ОВП</strong> и <strong>температуру</strong>. Остальные шесть он вычисляет из них арифметикой. Проверить это можно по инструкции к самому прибору: калибровок в ней описано ровно три — pH по буферам 4,00 / 6,86 / 9,18, электропроводность по раствору 1413 µS/cm и ОВП по 256 мВ. Для TDS, солёности, S.G., сопротивления, Fertility и водорода калибровки не существует, потому что измерять там нечего.</p>
+          <p>Это не брак и не обман: так устроены и профессиональные приборы. Разница в том, что они показывают коэффициент пересчёта, а бытовая ручка его прячет. В карточках такие показатели помечены значком «расчёт».</p>
+
+          <h3 class="limits__sub">Водород прибор не измеряет</h3>
+          <p>Отдельного датчика водорода в приборах этого класса нет — значение H₂ пересчитывается из ОВП по уравнению Нернста. Разбор этого есть в рецензируемой литературе (LeBaron &amp; Sharpe, <i>Frontiers in Food Science and Technology</i>, 2022). Практическое следствие: <strong>изменение pH на единицу двигает ОВП ровно настолько же, насколько стократное изменение содержания водорода</strong> — то есть щелочная вода без водорода покажет «хороший» результат. Достоверно водород определяют титрованием H₂Blue.</p>
+
+          <h3 class="limits__sub">Чего он не видит вообще</h3>
+          <p>Прибор оценивает физику воды: сколько в ней растворено солей и какая у неё реакция. Безопасность воды определяют совсем другие вещи — и ни одну из них он увидеть не может.</p>
+          <ul class="limits__list">
+            <li><strong>Бактерии и вирусы.</strong> Кишечная палочка не меняет ни TDS, ни pH.</li>
+            <li><strong>Тяжёлые металлы.</strong> Свинец, мышьяк, кадмий опасны в таких малых количествах, что на общую минерализацию не влияют.</li>
+            <li><strong>Нитраты и пестициды.</strong> Дают вклад в TDS наравне с безобидными солями — отличить их прибор не умеет.</li>
+            <li><strong>Органика и нефтепродукты.</strong> Не проводят ток, для прибора их как будто нет.</li>
+            <li><strong>Жёсткость по кальцию и магнию.</strong> Видна лишь косвенно, через общий TDS.</li>
+          </ul>
+          <p class="limits__note">Отсюда главное следствие: <strong>низкий TDS не означает, что вода безопасна, а высокий — что она вредна.</strong> Минеральная вода из источника даёт TDS 800 ppm и при этом полезна, а талая вода с TDS 20 ppm может содержать мышьяк. Вывод о пригодности воды для питья даёт только лабораторный анализ.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <p>Совместимо с мультипараметрическими тестерами типа YY-1010 / ZT-1010 и аналогами на 10 показателей.</p>
+    <p class="footer__disc">Сервис носит справочный характер и не заменяет лабораторный анализ воды и заключение специалиста.</p>
+  </div>
+</footer>
+
+<!-- Мобильная плашка с итогом -->
+<div class="dock" id="dock" hidden>
+  <button type="button" class="dock__btn" id="dockBtn">
+    <span class="dock__score" id="dockScore">—</span>
+    <span class="dock__text">
+      <strong id="dockLabel">Заполните показания</strong>
+      <small id="dockSub">Результат появится здесь</small>
+    </span>
+    <svg viewBox="0 0 24 24" class="ic dock__chev"><use href="#i-chevron"/></svg>
+  </button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/profiles.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
